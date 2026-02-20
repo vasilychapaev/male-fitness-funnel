@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Men's Fitness Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Screen 1: Welcome -->
+    <div class="screen active" data-screen="1">
+      <div class="screen-content">
+        <div class="hero-image">
+          <div class="hero-placeholder">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="80" fill="#1a1a2e"/>
+              <path d="M100 40C85 40 75 55 75 75C75 95 85 110 100 110C115 110 125 95 125 75C125 55 115 40 100 40Z" fill="#e94560"/>
+              <path d="M60 160C60 140 80 125 100 125C120 125 140 140 140 160" stroke="#e94560" stroke-width="8" stroke-linecap="round"/>
+              <path d="M50 80L30 70" stroke="#e94560" stroke-width="4" stroke-linecap="round"/>
+              <path d="M150 80L170 70" stroke="#e94560" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="screen-title">Build Your <span class="highlight">Perfect Body</span></h1>
+        <p class="screen-subtitle">Answer a few questions and get your personalized transformation plan in 60 seconds</p>
+        <button class="btn-primary" onclick="nextScreen()">Start Assessment →</button>
+        <p class="screen-note">🔒 Your answers are 100% confidential</p>
+      </div>
+    </div>
+
+    <!-- Screen 2: Warm-up 1 -->
+    <div class="screen" data-screen="2">
+      <div class="screen-content">
+        <div class="warmup-icon">🎯</div>
+        <h2 class="screen-title">Let's Get Started</h2>
+        <p class="screen-text">This assessment will help us understand your current fitness level and create a plan that actually works for YOUR body type.</p>
+        <div class="warmup-features">
+          <div class="warmup-feature">
+            <span class="check-icon">✓</span>
+            <span>Personalized for your goals</span>
+          </div>
+          <div class="warmup-feature">
+            <span class="check-icon">✓</span>
+            <span>Based on your lifestyle</span>
+          </div>
+          <div class="warmup-feature">
+            <span class="check-icon">✓</span>
+            <span>No gym required</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Question - Age -->
+    <div class="screen" data-screen="3">
+      <div class="screen-content">
+        <span class="question-number">Question 1 of 15</span>
+        <h2 class="question-title">What's your age?</h2>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectOption(this)">18-24</button>
+          <button class="option-btn" onclick="selectOption(this)">25-34</button>
+          <button class="option-btn" onclick="selectOption(this)">35-44</button>
+          <button class="option-btn" onclick="selectOption(this)">45-54</button>
+          <button class="option-btn" onclick="selectOption(this)">55+</button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Question - Height -->
+    <div class="screen" data-screen="4">
+      <div class="screen-content">
+        <span class="question-number">Question 2 of 15</span>
+        <h2 class="question-title">What's your height?</h2>
+        <div class="height-input">
+          <div class="height-display">
+            <span id="feetValue">5</span>'
+            <span id="inchesValue">10</span>"
+          </div>
+          <input type="range" min="48" max="84" value="70" class="slider" id="heightSlider">
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 5: Question - Weight -->
+    <div class="screen" data-screen="5">
+      <div class="screen-content">
+        <span class="question-number">Question 3 of 15</span>
+        <h2 class="question-title">What's your current weight?</h2>
+        <div class="weight-input">
+          <div class="weight-display">
+            <span id="weightValue">180</span> lbs
+          </div>
+          <input type="range" min="100" max="350" value="180" class="slider" id="weightSlider">
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 6: Warm-up 2 -->
+    <div class="screen" data-screen="6">
+      <div class="screen-content">
+        <div class="warmup-icon">💪</div>
+        <h2 class="screen-title">You're Doing Great</h2>
+        <p class="screen-text">Most men underestimate how much their daily habits affect their results. Let's dig deeper.</p>
+        <div class="stat-card">
+          <div class="stat-number">87%</div>
+          <div class="stat-label">of men see results within 30 days with a personalized plan</div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Keep Going</button>
+      </div>
+    </div>
+
+    <!-- Screen 7: Question - Goal -->
+    <div class="screen" data-screen="7">
+      <div class="screen-content">
+        <span class="question-number">Question 4 of 15</span>
+        <h2 class="question-title">What's your main goal?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🔥</span>
+            <span class="option-text">Lose belly fat</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💪</span>
+            <span class="option-text">Build muscle</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">⚡</span>
+            <span class="option-text">Increase energy</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🏃</span>
+            <span class="option-text">Improve endurance</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 8: Question - Activity Level -->
+    <div class="screen" data-screen="8">
+      <div class="screen-content">
+        <span class="question-number">Question 5 of 15</span>
+        <h2 class="question-title">How active are you?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🛋️</span>
+            <span class="option-text">Sedentary (desk job, little exercise)</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🚶</span>
+            <span class="option-text">Lightly active (1-2 workouts/week)</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🏋️</span>
+            <span class="option-text">Moderately active (3-4 workouts/week)</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🔥</span>
+            <span class="option-text">Very active (5+ workouts/week)</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 9: Question - Sleep -->
+    <div class="screen" data-screen="9">
+      <div class="screen-content">
+        <span class="question-number">Question 6 of 15</span>
+        <h2 class="question-title">How many hours do you sleep per night?</h2>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectOption(this)">Less than 5</button>
+          <button class="option-btn" onclick="selectOption(this)">5-6 hours</button>
+          <button class="option-btn" onclick="selectOption(this)">7-8 hours</button>
+          <button class="option-btn" onclick="selectOption(this)">9+ hours</button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 10: Warm-up 3 -->
+    <div class="screen" data-screen="10">
+      <div class="screen-content">
+        <div class="warmup-icon">📊</div>
+        <h2 class="screen-title">Analyzing Your Profile</h2>
+        <p class="screen-text">Based on your answers so far, we're building a plan that fits YOUR specific needs.</p>
+        <div class="analysis-bars">
+          <div class="analysis-bar">
+            <span class="bar-label">Metabolism</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 75%"></div></div>
+          </div>
+          <div class="analysis-bar">
+            <span class="bar-label">Energy Level</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 60%"></div></div>
+          </div>
+          <div class="analysis-bar">
+            <span class="bar-label">Recovery</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 82%"></div></div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 11: Question - Stress -->
+    <div class="screen" data-screen="11">
+      <div class="screen-content">
+        <span class="question-number">Question 7 of 15</span>
+        <h2 class="question-title">How would you rate your stress level?</h2>
+        <div class="stress-scale">
+          <div class="stress-option" onclick="selectOption(this)">
+            <span class="stress-emoji">😊</span>
+            <span class="stress-label">Low</span>
+          </div>
+          <div class="stress-option" onclick="selectOption(this)">
+            <span class="stress-emoji">😐</span>
+            <span class="stress-label">Moderate</span>
+          </div>
+          <div class="stress-option" onclick="selectOption(this)">
+            <span class="stress-emoji">😓</span>
+            <span class="stress-label">High</span>
+          </div>
+          <div class="stress-option" onclick="selectOption(this)">
+            <span class="stress-emoji">😫</span>
+            <span class="stress-label">Extreme</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 12: Question - Alcohol -->
+    <div class="screen" data-screen="12">
+      <div class="screen-content">
+        <span class="question-number">Question 8 of 15</span>
+        <h2 class="question-title">How often do you drink alcohol?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">❌</span>
+            <span class="option-text">Never</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🍺</span>
+            <span class="option-text">1-2 times per week</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🍻</span>
+            <span class="option-text">3-5 times per week</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🥃</span>
+            <span class="option-text">Daily</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 13: Question - Diet -->
+    <div class="screen" data-screen="13">
+      <div class="screen-content">
+        <span class="question-number">Question 9 of 15</span>
+        <h2 class="question-title">How would you describe your diet?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🍔</span>
+            <span class="option-text">Mostly fast food & takeout</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🍝</span>
+            <span class="option-text">Home cooked but unbalanced</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🥗</span>
+            <span class="option-text">Generally healthy</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💪</span>
+            <span class="option-text">Strict & tracked macros</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 14: Warm-up 4 -->
+    <div class="screen" data-screen="14">
+      <div class="screen-content">
+        <div class="warmup-icon">🎯</div>
+        <h2 class="screen-title">Almost There</h2>
+        <p class="screen-text">Just a few more questions. Your personalized plan is being calculated based on:</p>
+        <div class="calculation-list">
+          <div class="calc-item">
+            <span class="calc-icon">✓</span>
+            <span>Metabolic rate optimization</span>
+          </div>
+          <div class="calc-item">
+            <span class="calc-icon">✓</span>
+            <span>Hormonal balance support</span>
+          </div>
+          <div class="calc-item">
+            <span class="calc-icon">✓</span>
+            <span>Sustainable habit building</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 15: Question - Problem Areas -->
+    <div class="screen" data-screen="15">
+      <div class="screen-content">
+        <span class="question-number">Question 10 of 15</span>
+        <h2 class="question-title">What are your problem areas?</h2>
+        <div class="options-multiple">
+          <label class="option-checkbox">
+            <input type="checkbox" name="problem">
+            <span class="check-custom"></span>
+            <span class="option-text">Belly / Love handles</span>
+          </label>
+          <label class="option-checkbox">
+            <input type="checkbox" name="problem">
+            <span class="check-custom"></span>
+            <span class="option-text">Chest</span>
+          </label>
+          <label class="option-checkbox">
+            <input type="checkbox" name="problem">
+            <span class="check-custom"></span>
+            <span class="option-text">Arms</span>
+          </label>
+          <label class="option-checkbox">
+            <input type="checkbox" name="problem">
+            <span class="check-custom"></span>
+            <span class="option-text">Lower back</span>
+          </label>
+          <label class="option-checkbox">
+            <input type="checkbox" name="problem">
+            <span class="check-custom"></span>
+            <span class="option-text">Thighs</span>
+          </label>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 16: Question - Timeline -->
+    <div class="screen" data-screen="16">
+      <div class="screen-content">
+        <span class="question-number">Question 11 of 15</span>
+        <h2 class="question-title">When do you want to see results?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">⚡</span>
+            <div>
+              <span class="option-text">As fast as possible</span>
+              <span class="option-sub">Intensive approach</span>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">📅</span>
+            <div>
+              <span class="option-text">In 4-8 weeks</span>
+              <span class="option-sub">Balanced approach</span>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">🐢</span>
+            <div>
+              <span class="option-text">No rush</span>
+              <span class="option-sub">Sustainable lifestyle</span>
+            </div>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 17: Question - Budget -->
+    <div class="screen" data-screen="17">
+      <div class="screen-content">
+        <span class="question-number">Question 12 of 15</span>
+        <h2 class="question-title">What's your monthly budget for fitness?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💰</span>
+            <span class="option-text">Under $50</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💵</span>
+            <span class="option-text">$50 - $100</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💳</span>
+            <span class="option-text">$100 - $200</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-icon">💎</span>
+            <span class="option-text">$200+ (premium results)</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 18: Question - Experience -->
+    <div class="screen" data-screen="18">
+      <div class="screen-content">
+        <span class="question-number">Question 13 of 15</span>
+        <h2 class="question-title">Have you tried fitness programs before?</h2>
+        <div class="options-list">
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-text">Yes, multiple programs</span>
+            <span class="option-sub">I know what works for me</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-text">Yes, 1-2 programs</span>
+            <span class="option-sub">Some experience</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-text">Tried but gave up</span>
+            <span class="option-sub">Need something sustainable</span>
+          </button>
+          <button class="option-card" onclick="selectOption(this)">
+            <span class="option-text">Never tried</span>
+            <span class="option-sub">Ready to start</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 19: Question - Motivation -->
+    <div class="screen" data-screen="19">
+      <div class="screen-content">
+        <span class="question-number">Question 14 of 15</span>
+        <h2 class="question-title">What motivates you most?</h2>
+        <div class="options-grid-2">
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">👕</span>
+            <span class="option-text">Look better</span>
+          </button>
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">❤️</span>
+            <span class="option-text">Better health</span>
+          </button>
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">🔋</span>
+            <span class="option-text">More energy</span>
+          </button>
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">🧠</span>
+            <span class="option-text">Mental clarity</span>
+          </button>
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">💪</span>
+            <span class="option-text">Get stronger</span>
+          </button>
+          <button class="option-card-small" onclick="selectOption(this)">
+            <span class="option-icon">🏆</span>
+            <span class="option-text">Build confidence</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Screen 20: Final Question -->
+    <div class="screen" data-screen="20">
+      <div class="screen-content">
+        <span class="question-number">Question 15 of 15</span>
+        <h2 class="question-title">Ready to transform your body?</h2>
+        <p class="screen-text">This is the moment where most men decide to either:</p>
+        <div class="decision-box">
+          <div class="decision-option lose">
+            <span class="decision-icon">❌</span>
+            <span>Keep struggling with the same results</span>
+          </div>
+          <div class="decision-option win">
+            <span class="decision-icon">✅</span>
+            <span>Take action and finally see real change</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">See My Plan →</button>
+      </div>
+    </div>
+
+    <!-- Screen 21: Processing -->
+    <div class="screen" data-screen="21">
+      <div class="screen-content processing-content">
+        <div class="processing-animation">
+          <div class="processing-ring"></div>
+          <div class="processing-ring"></div>
+          <div class="processing-ring"></div>
+        </div>
+        <h2 class="screen-title">Building Your Plan</h2>
+        <p class="screen-text">Analyzing your answers...</p>
+        <div class="processing-steps">
+          <div class="processing-step completed">✓ Calculating optimal calorie intake</div>
+          <div class="processing-step completed">✓ Determining macro ratios</div>
+          <div class="processing-step active">✓ Creating workout schedule</div>
+          <div class="processing-step">✓ Generating meal suggestions</div>
+          <div class="processing-step">✓ Finalizing your plan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 22: Results Preview -->
+    <div class="screen" data-screen="22">
+      <div class="screen-content">
+        <div class="results-header">
+          <span class="results-badge">Your Plan Is Ready</span>
+        </div>
+        <h2 class="screen-title">Based on your answers, here's what we found:</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-icon">🔥</span>
+            <span class="result-value">2,450</span>
+            <span class="result-label">Daily calories</span>
+          </div>
+          <div class="result-card">
+            <span class="result-icon">⏱️</span>
+            <span class="result-value">4 weeks</span>
+            <span class="result-label">To see results</span>
+          </div>
+          <div class="result-card">
+            <span class="result-icon">📉</span>
+            <span class="result-value">15-20 lbs</span>
+            <span class="result-label">Potential loss</span>
+          </div>
+        </div>
+        <div class="results-summary">
+          <p>Your metabolism is <strong>slower than average</strong> for your age group. With the right plan, you can increase it by up to 35% in the first month.</p>
+        </div>
+        <button class="btn-primary" onclick="nextScreen()">Unlock Full Plan →</button>
+      </div>
+    </div>
+
+    <!-- Screen 23: Paywall / Select Plan -->
+    <div class="screen" data-screen="23">
+      <div class="screen-content paywall-content">
+        <div class="paywall-header">
+          <span class="paywall-badge">🔥 LIMITED OFFER</span>
+          <h2 class="screen-title">Choose Your Plan</h2>
+          <p class="paywall-subtitle">Start your transformation today</p>
+        </div>
+
+        <div class="plans-container">
+          <!-- Basic Plan -->
+          <div class="plan-card" onclick="selectPlan(this)">
+            <div class="plan-header">
+              <span class="plan-name">Basic</span>
+              <span class="plan-period">per month</span>
+            </div>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">29</span>
+              <span class="price-period">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Personalized meal plan</li>
+              <li><span class="check">✓</span> Basic workout routine</li>
+              <li><span class="check">✓</span> Progress tracking</li>
+              <li class="disabled"><span class="cross">✗</span> 24/7 Support</li>
+              <li class="disabled"><span class="cross">✗</span> Video tutorials</li>
+            </ul>
+            <button class="btn-plan">Select Plan</button>
+          </div>
+
+          <!-- Pro Plan (Popular) -->
+          <div class="plan-card popular" onclick="selectPlan(this)">
+            <div class="popular-badge">MOST POPULAR</div>
+            <div class="plan-header">
+              <span class="plan-name">Pro</span>
+              <span class="plan-period">per month</span>
+            </div>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">49</span>
+              <span class="price-period">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Everything in Basic</li>
+              <li><span class="check">✓</span> Advanced workouts</li>
+              <li><span class="check">✓</span> Video tutorials</li>
+              <li><span class="check">✓</span> Priority support</li>
+              <li><span class="check">✓</span> Supplement guide</li>
+            </ul>
+            <button class="btn-plan btn-plan-popular">Select Plan</button>
+          </div>
+
+          <!-- Elite Plan -->
+          <div class="plan-card" onclick="selectPlan(this)">
+            <div class="plan-header">
+              <span class="plan-name">Elite</span>
+              <span class="plan-period">per month</span>
+            </div>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">79</span>
+              <span class="price-period">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Everything in Pro</li>
+              <li><span class="check">✓</span> 1-on-1 coaching calls</li>
+              <li><span class="check">✓</span> Custom meal adjustments</li>
+              <li><span class="check">✓</span> 24/7 VIP support</li>
+              <li><span class="check">✓</span> Exclusive community</li>
+            </ul>
+            <button class="btn-plan">Select Plan</button>
+          </div>
+        </div>
+
+        <div class="paywall-guarantee">
+          <span class="guarantee-icon">🛡️</span>
+          <span>30-day money-back guarantee</span>
+        </div>
+
+        <div class="paywall-trust">
+          <span>🔒 Secure payment</span>
+          <span>⭐ 4.9/5 rating</span>
+          <span>👥 50,000+ members</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 24: Success -->
+    <div class="screen" data-screen="24">
+      <div class="screen-content">
+        <div class="success-animation">
+          <div class="success-checkmark">
+            <svg viewBox="0 0 100 100">
+              <circle class="check-circle" cx="50" cy="50" r="45"/>
+              <path class="check-mark" d="M30 50 L45 65 L70 35"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="screen-title">Welcome to the Team!</h2>
+        <p class="screen-text">Your transformation starts now. Check your email for access details.</p>
+        <div class="success-info">
+          <div class="success-item">
+            <span class="success-icon">📧</span>
+            <span>Access link sent to your email</span>
+          </div>
+          <div class="success-item">
+            <span class="success-icon">📱</span>
+            <span>Download our app for best results</span>
+          </div>
+          <div class="success-item">
+            <span class="success-icon">🎯</span>
+            <span>First workout available now</span>
+          </div>
+        </div>
+        <button class="btn-primary">Start My Journey</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
